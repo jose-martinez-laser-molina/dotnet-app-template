@@ -1,0 +1,6 @@
+{
+  "scripts": {
+    "lint": "dotnet format style --verify-no-changes && dotnet format analyzers --verify-no-changes && dotnet build --no-incremental -warnaserror",
+    "format": "dotnet csharpier format ."
+  }
+}

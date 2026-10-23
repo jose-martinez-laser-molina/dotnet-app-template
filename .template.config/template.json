@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "José Martínez Martínez <jose.martinez@lasermolina.com>",
+  "classifications": ["Windows", "WinForms", "Desktop"],
+  "identity": "LaserMolina.WinForms.Template",
+  "name": "Aplicación WinForms que conecta con Firebird",
+  "shortName": "lm-winforms",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sourceName": "MyApp",
+  "preferNameDirectory": true,
+  "sources": [
+    {
+      "exclude": [
+        "**/[Bb]in/**",
+        "**/[Oo]bj/**",
+        ".template.config/**/*",
+        "**/*.filelist",
+        "**/*.user",
+        "**/*.lock.json",
+        "**/.git/**",
+        "**/.git"
+      ]
+    }
+  ]
+}
