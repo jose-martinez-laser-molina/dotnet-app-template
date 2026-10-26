@@ -33,6 +33,10 @@
     Condition="'$(DesignTimeBuild)' == 'true'"
   />
   <ItemGroup>
+    <!-- Not in the repository because it holds secrets; appsettings.example.json shows the format -->
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="FirebirdSql.Data.FirebirdClient" Version="10.3.4" />
     <PackageReference Include="Meziantou.Analyzer" Version="3.0.316">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>

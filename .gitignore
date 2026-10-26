@@ -6,6 +6,9 @@
 # dotenv files
 .env
 
+# Application settings, which hold secrets; appsettings.example.json shows the format
+appsettings.json
+
 # User-specific files
 *.rsuser
 *.suo

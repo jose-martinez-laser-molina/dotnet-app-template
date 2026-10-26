@@ -15,10 +15,10 @@
   <data name="MainWindowTitle" xml:space="preserve">
     <value>Aplicación</value>
   </data>
-  <data name="MainWindowButtonText" xml:space="preserve">
-    <value>Botón</value>
+  <data name="SettingsErrorCaption" xml:space="preserve">
+    <value>Error de configuración</value>
   </data>
-  <data name="MainWindowButtonClickedMessage" xml:space="preserve">
-    <value>¡Pulsado!</value>
+  <data name="SettingsErrorMessage" xml:space="preserve">
+    <value>No se ha podido leer el archivo de configuración appsettings.json. Compruebe que está en la carpeta del programa y que su contenido es correcto.</value>
   </data>
 </root>
