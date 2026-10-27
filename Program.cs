@@ -1,49 +1,28 @@
 using System.Text.Json;
+using MyApp;
 
-namespace MyApp;
-
-internal static class Program
+AppSettings? settings = LoadSettings();
+if (settings is null)
 {
-    [STAThread]
-    private static void Main()
+    return 1;
+}
+
+// Composition root: the only place that creates the adapters and connects them to the use cases.
+// The adapters receive their settings, and the use cases receive the adapters that implement
+// their ports.
+return 0;
+
+static AppSettings? LoadSettings()
+{
+    try
     {
-        // To customize application configuration such as set high DPI settings or default font,
-        // see https://aka.ms/applicationconfiguration.
-        ApplicationConfiguration.Initialize();
-
-        AppSettings? settings = LoadSettings();
-        if (settings is null)
-        {
-            return;
-        }
-
-        // Composition root: the only place that creates the adapters and connects them to the use cases.
-        // The repositories receive the database, the use cases receive the repositories, and the
-        // forms receive the use cases. Nothing uses the database yet: when you add the first
-        // repository, keep it in a variable instead of discarding it.
-        _ = new FirebirdDatabase(settings.Firebird);
-
-        using var window = new MainWindow();
-        Application.Run(window);
+        return AppSettings.Load();
     }
-
-    private static AppSettings? LoadSettings()
+    catch (Exception exception)
+        when (exception is IOException or UnauthorizedAccessException or JsonException)
     {
-        try
-        {
-            return AppSettings.Load();
-        }
-        catch (Exception exception)
-            when (exception is IOException or UnauthorizedAccessException or JsonException)
-        {
-            _ = MessageBox.Show(
-                Strings.SettingsErrorMessage,
-                Strings.SettingsErrorCaption,
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Error
-            );
+        Console.Error.WriteLine(Strings.SettingsErrorMessage);
 
-            return null;
-        }
+        return null;
     }
 }

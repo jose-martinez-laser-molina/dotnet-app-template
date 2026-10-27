@@ -4,14 +4,12 @@ using System.Text.Json.Serialization;
 namespace MyApp;
 
 /// <summary>
-/// The settings of every adapter, read from appsettings.json in the program folder. They hold
+/// The settings of every adapter, read from appsettings.json in the program folder. They may hold
 /// secrets such as passwords, so the file is not in the repository: each installation has its
 /// own, and appsettings.example.json shows the format.
 /// </summary>
 internal sealed partial class AppSettings
 {
-    public required FirebirdSettings Firebird { get; init; }
-
     public static AppSettings Load()
     {
         string path = Path.Combine(AppContext.BaseDirectory, "appsettings.json");

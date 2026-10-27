@@ -1,6 +1,6 @@
 # Agent guidelines
 
-This is a Windows desktop application written in C# with Windows Forms that uses a Firebird database.
+This is a .NET application written in C#. The project does not use Windows Forms or Firebird yet: the guidelines about them apply once it does.
 
 ## Architecture: hexagonal (ports and adapters)
 
@@ -92,7 +92,7 @@ private void OnDeleteCustomerButtonClick(object? sender, EventArgs e)
 
 ```shell
 dotnet tool restore   # once per clone: installs CSharpier and run-script
-copy appsettings.example.json appsettings.json   # once per clone: then fill in the real values
+move appsettings.example.json appsettings.json   # once per clone: then fill in the real values
 dotnet r format       # format the code with CSharpier
 dotnet r lint         # check style and analyzers, then build with warnings as errors
 ```

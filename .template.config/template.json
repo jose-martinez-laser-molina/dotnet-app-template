@@ -1,10 +1,10 @@
 {
   "$schema": "http://json.schemastore.org/template",
   "author": "José Martínez Martínez <jose.martinez@lasermolina.com>",
-  "classifications": ["Windows", "WinForms", "Desktop"],
-  "identity": "LaserMolina.WinForms.Template",
-  "name": "Aplicación WinForms que conecta con Firebird",
-  "shortName": "lm-winforms",
+  "classifications": ["Common", "Console"],
+  "identity": "LaserMolina.DotNet.Template",
+  "name": "Aplicación .NET para programas de Láser Molina",
+  "shortName": "lm-dotnet",
   "tags": {
     "language": "C#",
     "type": "project"
