@@ -23,6 +23,31 @@ The code is split into layers, one folder per layer:
 - User-visible texts belong to `src/adapters/winforms/`. The domain and the application report results with return values or their own types, and the form chooses the text from `Strings`.
 - Name ports after what they provide (`ICustomerRepository`) and their implementations after the technology and the port (`FirebirdCustomerRepository`).
 
+### Several applications
+
+The layout above is for a single application. When the repository holds several, each one gets its own subfolder of `src/` with the same layers, and the code they share goes in `src/core/`, which has the same layers too:
+
+```text
+src/
+  core/
+    adapters/
+    application/
+    domain/
+  sales/
+    adapters/
+    application/
+    domain/
+  warehouse/
+    adapters/
+    application/
+    domain/
+```
+
+- The rules above apply inside each application and inside `src/core/`.
+- An application may use `src/core/` following the same direction as its own layers: its domain may use `src/core/domain/`; its application may use `src/core/application/` and `src/core/domain/`; and each of its adapters may use those two and the `src/core/` adapter of the same technology, such as `src/core/adapters/firebird/`.
+- `src/core/` never uses an application, and an application never uses another one. When two applications need the same code, move it to `src/core/`.
+- Put code in `src/core/` only when more than one application uses it.
+
 To add a feature, work from the inside out: the domain type in `src/domain/`, the port and the use case in `src/application/`, the port implementation in `src/adapters/firebird/`, the form in `src/adapters/winforms/`, and finally the wiring in `Program.cs`.
 
 ## Language: English code, localized UI
