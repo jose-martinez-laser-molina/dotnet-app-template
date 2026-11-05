@@ -2,14 +2,11 @@ root = true
 
 [*]
 charset = utf-8
-end_of_line = crlf
-insert_final_newline = true
+end_of_line = lf
+insert_final_newline = false
 trim_trailing_whitespace = true
 indent_style = space
 indent_size = 4
-
-[*.{csproj,props,targets,json}]
-indent_size = 2
 
 [*.cs]
 #### Severidad general: todo lo que reporten los analizadores es un aviso (y con TreatWarningsAsErrors, un error)
@@ -29,7 +26,6 @@ dotnet_style_qualification_for_method = false:warning
 dotnet_style_qualification_for_event = false:warning
 dotnet_style_require_accessibility_modifiers = always:warning
 csharp_using_directive_placement = outside_namespace:warning
-
 dotnet_style_prefer_conditional_expression_over_assignment = true:warning
 dotnet_style_prefer_conditional_expression_over_return = true:warning
 
@@ -47,18 +43,5 @@ dotnet_naming_style.underscore_camel_case.capitalization = camel_case
 # El formato lo gestiona CSharpier
 dotnet_diagnostic.IDE0055.severity = none
 
-# Las carpetas (src/domain/, src/application/, src/adapters/...) no forman parte del namespace: todo está en MyApp
-dotnet_diagnostic.IDE0130.severity = none
-
 # No exigir documentación XML en todos los miembros públicos
 dotnet_diagnostic.CS1591.severity = none
-
-# En WinForms los controles se configuran en el constructor asignando propiedades virtuales (Text, Size...)
-dotnet_diagnostic.MA0056.severity = none
-
-# En WinForms el código tras un await debe volver al hilo de la interfaz
-dotnet_diagnostic.CA2007.severity = none
-dotnet_diagnostic.RCS1090.severity = none
-
-# Los formularios se construyen en código y sus métodos de creación de controles son largos
-dotnet_diagnostic.MA0051.severity = none

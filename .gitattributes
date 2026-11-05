@@ -1,0 +1,5 @@
+# Line endings are LF everywhere, whatever core.autocrlf says on each machine
+* text=auto eol=lf
+
+# cmd.exe can misread batch files with LF line endings
+*.{bat,cmd} text eol=crlf
