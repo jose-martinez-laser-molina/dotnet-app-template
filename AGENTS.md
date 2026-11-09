@@ -1,112 +1,124 @@
 # Agent guidelines
 
-This is a .NET application written in C#. It does not have a user interface or use Firebird yet: the guidelines about them apply once it does.
+These guidelines are general: they apply to any project and name no technology. The technologies of this project, its structure, its tools and its commands are in its technical specification.
+
+## Technical specification: `specs.md`
+
+- When the repository has a `specs.md` file at its root, it is the technical specification of the project: follow it. It says which technologies the project uses and how these guidelines apply to them, such as the folder of each layer, the test tools or the commands.
+- When `specs.md` and these guidelines disagree, ask before going on.
+- Keep `specs.md` up to date: when a task changes the architecture or the technology stack, such as a new layer, adapter, library, tool, setting or command, update `specs.md` in the same task. A change that `specs.md` does not describe is not finished.
 
 ## Architecture: hexagonal (ports and adapters)
 
 The code is split into layers, one folder per layer:
 
-| Folder | Contains | May use |
+| Layer | Contains | May use |
 | --- | --- | --- |
-| `src/domain/` | Entities, value objects and business rules, such as `Customer`. | Nothing else in the project. |
-| `src/application/` | Use cases, such as `CustomerService`, and the ports they need: interfaces for what the application gets from the outside, such as `ICustomerRepository`. | `src/domain/` |
-| `src/adapters/firebird/` | Implementations of the ports that read and write the Firebird database, such as `FirebirdCustomerRepository`. | `src/application/`, `src/domain/` |
-| `src/adapters/<technology>/` | Other adapters, one folder per technology, such as one that lets the user or another system run the use cases. | `src/application/`, `src/domain/` |
-| `AppSettings.cs` | Reads `appsettings.json`, which holds the settings of every adapter, such as `FirebirdSettings`. | Everything. |
-| `Program.cs` | The composition root: loads the settings, creates the adapters and the use cases and connects them. | Everything. |
+| Domain | Entities, value objects and business rules, such as `Customer`. | Nothing else in the project. |
+| Application | Use cases, such as `CustomerService`, and the ports they need: interfaces for what the application gets from the outside, such as `CustomerRepository`. | The domain. |
+| Adapters | Implementations of the ports, one folder per technology, such as the one that reads and writes the database, and the adapters that let the user or another system run the use cases. | The application and the domain. |
+| Settings | Reads the settings file, which holds the settings of every adapter. | Everything. |
+| Composition root | Loads the settings, creates the adapters and the use cases and connects them. | Everything. |
 
 - Dependencies point inwards: adapters depend on the application, and the application depends on the domain. Never the other way.
-- `src/domain/` and `src/application/` know nothing about Firebird, the user interface or `Strings`.
-- An adapter never uses another adapter. An adapter that runs use cases does not use `FirebirdDatabase` or a repository: it calls a use case.
-- Adapters receive the use cases they need in their constructor. Only `Program.cs` creates use cases and adapters.
-- SQL and every Firebird type stay in `src/adapters/firebird/`. Ports receive and return domain types, never `FbConnection`, `DataTable` or similar.
-- User-visible texts belong to the adapters and `Program.cs`. The domain and the application report results with return values or their own types, and the adapter chooses the text from `Strings`.
-- Name ports after what they provide (`ICustomerRepository`) and their implementations after the technology and the port (`FirebirdCustomerRepository`).
+- The domain and the application know nothing about databases, user interfaces, frameworks or the texts shown to the user.
+- An adapter never uses another adapter. An adapter that runs use cases does not use a repository or a database connection: it calls a use case.
+- Adapters receive the use cases they need from outside, such as in their constructor. Only the composition root creates use cases and adapters.
+- Every type and every query language of a technology stays in its adapter. Ports receive and return domain types, never connections, rows, requests or similar types of a technology.
+- User-visible texts belong to the adapters and the composition root. The domain and the application report results with return values or their own types, and the adapter chooses the text.
+- Name ports after what they provide (`CustomerRepository`) and their implementations after the technology and the port (`<Technology>CustomerRepository`).
 
 ### Several applications
 
-The layout above is for a single application. When the repository holds several, each one gets its own subfolder of `src/` with the same layers, and the code they share goes in `src/core/`, which has the same layers too:
+The layout above is for a single application. When the repository holds several, each one gets its own folder with the same layers, and the code they share goes in a `Core` folder, which has the same layers too:
 
 ```text
-src/
-  core/
-    adapters/
-    application/
-    domain/
-  sales/
-    adapters/
-    application/
-    domain/
-  warehouse/
-    adapters/
-    application/
-    domain/
+Core/
+  Adapters/
+  Application/
+  Domain/
+Sales/
+  Adapters/
+  Application/
+  Domain/
+Warehouse/
+  Adapters/
+  Application/
+  Domain/
 ```
 
-- The rules above apply inside each application and inside `src/core/`.
-- An application may use `src/core/` following the same direction as its own layers: its domain may use `src/core/domain/`; its application may use `src/core/application/` and `src/core/domain/`; and each of its adapters may use those two and the `src/core/` adapter of the same technology, such as `src/core/adapters/firebird/`.
-- `src/core/` never uses an application, and an application never uses another one. When two applications need the same code, move it to `src/core/`.
-- Put code in `src/core/` only when more than one application uses it.
+- The rules above apply inside each application and inside `Core`.
+- An application may use `Core` following the same direction as its own layers: its domain may use the domain of `Core`; its application may use the application and the domain of `Core`; and each of its adapters may use those two and the adapter of `Core` of the same technology.
+- `Core` never uses an application, and an application never uses another one. When two applications need the same code, move it to `Core`.
+- Put code in `Core` only when more than one application uses it.
 
-To add a feature, work from the inside out: the domain type in `src/domain/`, the port and the use case in `src/application/`, the port implementation in `src/adapters/firebird/`, the adapter that runs the use case, and finally the wiring in `Program.cs`.
+To add a feature, work from the inside out: the domain type, the port and the use case, the implementation of the port, the adapter that runs the use case, and finally the wiring in the composition root.
 
 ## Language: English code, localized texts
 
 - Write all code in English: the names of types, members, variables and parameters, and code comments.
-- Every text the user can see comes from the `Strings` class, never from a literal in the code: messages written to the console, prompts, and validation or error messages shown to the user. The build enforces this with CA1303.
-- `Strings` is generated on build from `resources/Strings.resx`. Do not add a `Strings.Designer.cs`.
-- `resources/Strings.resx` holds the Spanish texts, which are also used for any language without a translation. Each other language has its own file, such as `resources/Strings.en.resx`.
-- When you add, rename or remove a key, do it in every `Strings*.resx` file.
-- Name keys after where the text appears and what it is, such as `SettingsErrorMessage` or `CustomerDeleteConfirmationMessage`.
+- Every text the user can see comes from the localized texts of the project, never from a literal in the code: pages, messages, prompts, and validation or error messages shown to the user.
+- Each language has its own file of texts. One language is the default, used for any language without a translation.
+- When you add, rename or remove a text, do it in the file of every language.
+- Name the texts after where they appear and what they are, such as `SettingsErrorMessage` or `CustomerDeleteConfirmationMessage`.
 - Text meant only for developers, such as log entries or exception messages that never reach the user, stays in English in the code.
-- Write correct Spanish in `Strings.resx`, with accents, `ñ` and the opening `¿` and `¡`.
-
-```csharp
-private static void ReportCustomerNotFound(int customerId)
-{
-    string message = string.Format(
-        CultureInfo.CurrentCulture,
-        Strings.CustomerNotFoundMessage,
-        customerId);
-
-    Console.Error.WriteLine(message);
-}
-```
+- Write each language correctly, with its accents and punctuation, such as `ñ` and the opening `¿` and `¡` in Spanish.
 
 ## Writing code
 
 - Write correct, simple and readable code. When brevity and readability conflict, choose readability.
-- Do not write single lines that do a lot. Break long expressions, LINQ chains and nested calls into intermediate variables or small methods with descriptive names.
+- Do not write single lines that do a lot. Break long expressions, chains of calls and nested calls into intermediate variables or small functions with descriptive names.
+- Do not declare a variable only to use it in the next line: write its value where it is used. Such a variable is right only when, without it, that line would be too long, as in the previous rule.
+
+```text
+// Not this
+delay = randomBetween(1000, 3000)
+wait(delay)
+
+// But this
+wait(randomBetween(1000, 3000))
+```
+
 - Well-written code is its own documentation. Comment only what is not obvious to another programmer: why something is done, a workaround, or a non-intuitive constraint.
+
+## Tests
+
+- The tests live apart from the code, and their folders follow those of the code, so the tests of a file are easy to find.
+- Name each test `Member_Scenario_ExpectedResult`, such as `AmountPercentage_TotalIsZero_ReturnsNull`.
+- Test at each level that applies:
+  - Unit tests of the domain and the use cases. The use cases get fake implementations of their ports, written by hand. Add a fake when you add a port.
+  - Architecture tests that check the rules of the hexagonal architecture above, so a broken dependency fails the tests.
+  - Tests of the adapters that run the use cases, such as the pages, with the fake ports, through their real interface and without external systems.
+- The tests never depend on external systems such as a database or a network service.
+- When you add a feature, add its tests. When you fix a bug, add the test that would have caught it.
 
 ## Settings and secrets
 
 - Never write passwords, connection data or any other secret in the code or in a file in the repository, not even as a default value.
-- Settings go in `appsettings.json`, which the build copies next to the executable. Git ignores it and the template excludes it, so each clone and each installation has its own.
-- `appsettings.example.json` is in the repository and shows the format with sample values. Never put real values in it.
-- Each adapter that needs settings has its own type, such as `FirebirdSettings`, and receives it in its constructor. Only `AppSettings` reads the file; adapters do not read files or environment variables to get settings.
-- To add a setting: add the property to the adapter's settings type (or a new type to `AppSettings`), add the setting with a sample value to `appsettings.example.json`, and add it to your local `appsettings.json` if there is one.
+- The settings of an installation go in a settings file that the repository ignores, so each clone and each installation has its own. The files of the company, such as its logo, are kept beside it and ignored too.
+- The repository has an example of the settings file and of the company files, with sample values only. Never put real values in them.
+- Publishing includes only the examples, so an update never overwrites the settings or the files of an installation.
+- Each adapter that needs settings has its own settings type and receives it from outside. Only the settings layer reads the file; adapters do not read files or environment variables to get settings.
+- To add a setting: add it to the settings type of its adapter, add it with a sample value to the example file, and add it to your local settings file if there is one.
 
-## Firebird
+## Database structure
 
-- Database access goes in `src/adapters/firebird/`. `FirebirdDatabase` receives `FirebirdSettings` and creates connections; each repository opens and disposes its own connection with `await using`.
-- Connect with a Firebird user that has only the permissions the application needs, never `SYSDBA`.
-- Pass values with command parameters (`@id`), never by concatenating them into the SQL text.
-- Use `ConfigureAwait(false)` on every `await` in `src/adapters/firebird/`: this code never needs to resume on the caller's context.
+When the project works on a database that existed before it, its preexisting structure belongs to that database, and the project may only add to it.
 
-## Build and analyzers
+- Never modify or remove anything that already existed in the database: tables, columns, data types, keys, constraints, indexes, views, procedures or triggers. No drops, column changes or renames on preexisting objects.
+- The project may add tables and columns, and may modify or remove the tables and columns that it added itself.
+- Before adding a table or a column, tell the developer which table or column it is, its type and why it is needed. Mention it again in the summary at the end of the task.
+- Every structure change goes in `update_db_structure.sql`, at the root of the repository: the commands that turn the preexisting database into the structure the application needs. Create the file with the first change and add each new change at the end.
+- When you modify or remove a table or column that the project added, change its commands in `update_db_structure.sql` so that the script still produces the correct structure.
+- `update_db_structure.sql` contains only structure commands for objects the project adds: no commands on preexisting objects, no data, and no passwords or other secrets.
+- The application connects with a user that has only the permissions it needs, never an administrator.
 
-- Every warning is a build error, and the build enforces the analyzers and the code style in `.editorconfig`. Fix the cause of a warning instead of silencing it, and ask before adding `#pragma warning disable`, `[SuppressMessage]` or new exceptions to `.editorconfig`.
-- Folders are not part of the namespace: every file uses the root namespace (`namespace MyApp;`).
-- Ask before adding NuGet packages or changing settings in the `.csproj`.
+## Build, analyzers and dependencies
 
-## Commands
+- Every warning is an error, and the build enforces the analyzers and the code style. Fix the cause of a warning instead of silencing it, and ask before silencing one or adding an exception to the rules.
+- Ask before adding a dependency, such as a library or a tool, and before changing the settings of the build.
 
-```shell
-dotnet tool restore   # once per clone: installs CSharpier and run-script
-move appsettings.example.json appsettings.json   # once per clone: then fill in the real values
-dotnet r format       # format the code with CSharpier
-dotnet r lint         # check style and analyzers, then build with warnings as errors
-```
+## Before finishing a task
 
-Before finishing a task, run `dotnet r format` and then `dotnet r lint`. Both must succeed.
+- Run the commands that format the code, check it and run the tests, which `specs.md` lists. All of them must succeed.
+- Update `specs.md` when the task changed the architecture or the technology stack.
