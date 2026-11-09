@@ -19,6 +19,7 @@
         ".template.config/**/*",
         "**/*.filelist",
         "appsettings.json",
+        "README.md",
         "**/*.user",
         "**/*.lock.json",
         "**/.git/**",
