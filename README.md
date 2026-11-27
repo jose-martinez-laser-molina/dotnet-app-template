@@ -22,7 +22,7 @@ Plantilla de `dotnet new` para empezar los programas .NET de Láser Molina con l
 | `dotnet-tools.json`, `global.json` | Herramientas locales (CSharpier y run-script), los comandos `format`, `lint`, `test` y `start`, y el ejecutor de pruebas (Microsoft.Testing.Platform). |
 | `.editorconfig`, `.gitattributes` | Estilo de código, reglas de los analizadores y finales de línea LF. |
 | `AGENTS.md` | Pautas para los agentes de IA que se aplican en toda tarea (código, compilación, comandos finales) y el índice de skills. |
-| `.agents/skills/` | Skills de los agentes, que se cargan solo cuando la tarea las necesita: arquitectura hexagonal, textos localizados, pruebas, configuración y secretos, y base de datos preexistente. |
+| `.agents/skills/` | Skills de los agentes, que se cargan solo cuando la tarea las necesita: arquitectura hexagonal, textos localizados, pruebas, configuración y secretos, base de datos preexistente, mensajes de commit y compactación de commits. |
 | `.serena/`, `.vscode/` | Configuración de Serena y de VS Code. |
 
 Al crear un proyecto, `MyApp` se sustituye por su nombre en la solución, en los archivos de proyecto, en los espacios de nombres y en la configuración de Serena.

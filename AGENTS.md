@@ -13,6 +13,8 @@ Before a task that touches an area below, read its `SKILL.md`.
 | [testing](.agents/skills/testing/SKILL.md) | Adding a feature, fixing a bug, adding a port or writing tests |
 | [settings-and-secrets](.agents/skills/settings-and-secrets/SKILL.md) | Adding a setting or touching `appsettings*.json`, company files or publishing |
 | [existing-database](.agents/skills/existing-database/SKILL.md) | Reading or changing the structure of a preexisting database |
+| [git-commit](.agents/skills/git-commit/SKILL.md) | Creating a commit or writing a commit message |
+| [git-compact](.agents/skills/git-compact/SKILL.md) | Compacting, squashing or joining local commits |
 
 When a task adds or changes a technology, library, tool, setting or command, update the skill that covers it, or create a new skill in `.agents/skills/` and add it to this table. A change that no skill describes is not finished.
 
