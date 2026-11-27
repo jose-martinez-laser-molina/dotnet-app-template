@@ -16,12 +16,13 @@ Plantilla de `dotnet new` para empezar los programas .NET de Láser Molina con l
 | `Source/Program.cs` | Raíz de composición: carga la configuración y es el único sitio que crea los adaptadores y los casos de uso. |
 | `Source/AppSettings.cs` | Lee `appsettings.json` de la carpeta del programa. |
 | `Source/Resources/Strings.resx`, `Source/Resources/Strings.en.resx` | Textos visibles para el usuario: español (idioma por defecto) e inglés. Al compilar se genera la clase `Strings`. |
-| `Source/Domain`, `Source/Application`, `Source/Adapters` | Carpetas de las capas de la arquitectura hexagonal, vacías. Dentro se organizan por categorías y casos de uso, como explica `AGENTS.md`. |
+| `Source/Domain`, `Source/Application`, `Source/Adapters` | Carpetas de las capas de la arquitectura hexagonal, vacías. Dentro se organizan por categorías y casos de uso, como explica la skill `hexagonal-architecture`. |
 | `Tests/MyApp.Tests` | Proyecto de pruebas con xUnit v3. Incluye las pruebas de arquitectura que comprueban la estructura de carpetas de `Source`. |
 | `appsettings.example.json` | Ejemplo del archivo de configuración, solo con valores de muestra. El `appsettings.json` real va junto a él, en la raíz, y lo ignora git. |
 | `dotnet-tools.json`, `global.json` | Herramientas locales (CSharpier y run-script), los comandos `format`, `lint`, `test` y `start`, y el ejecutor de pruebas (Microsoft.Testing.Platform). |
 | `.editorconfig`, `.gitattributes` | Estilo de código, reglas de los analizadores y finales de línea LF. |
-| `AGENTS.md` | Pautas para los agentes de IA: arquitectura, idioma, pruebas, configuración y secretos, base de datos y compilación. |
+| `AGENTS.md` | Pautas para los agentes de IA que se aplican en toda tarea (código, compilación, comandos finales) y el índice de skills. |
+| `.agents/skills/` | Skills de los agentes, que se cargan solo cuando la tarea las necesita: arquitectura hexagonal, textos localizados, pruebas, configuración y secretos, y base de datos preexistente. |
 | `.serena/`, `.vscode/` | Configuración de Serena y de VS Code. |
 
 Al crear un proyecto, `MyApp` se sustituye por su nombre en la solución, en los archivos de proyecto, en los espacios de nombres y en la configuración de Serena.
@@ -80,9 +81,9 @@ dotnet r start
 
 ## Primeros pasos en el proyecto nuevo
 
-1. Escribe `specs.md` en la raíz. `AGENTS.md` da pautas generales, sin nombrar tecnologías; `specs.md` dice cómo se aplican en ese proyecto: las tecnologías que usa, la carpeta de cada capa, las herramientas de pruebas y los comandos que hay que ejecutar antes de terminar una tarea.
+1. Cuando el proyecto incorpore una tecnología, una librería o un comando, actualiza la skill que lo cubre en `.agents/skills/` o crea una nueva y añádela al índice de `AGENTS.md`.
 2. Completa las pruebas en `Tests/`: pruebas unitarias del dominio y de los casos de uso con puertos falsos escritos a mano, pruebas de arquitectura que comprueben las dependencias entre capas y pruebas de los adaptadores que ejecutan los casos de uso. Las pruebas de la estructura de carpetas ya están incluidas.
-3. Desarrolla cada funcionalidad de dentro hacia fuera, como explica `AGENTS.md`: el tipo del dominio, el puerto y el caso de uso, la implementación del puerto, el adaptador que ejecuta el caso de uso y, por último, la conexión en `Source/Program.cs`.
+3. Desarrolla cada funcionalidad de dentro hacia fuera, como explica la skill `hexagonal-architecture`: el tipo del dominio, el puerto y el caso de uso, la implementación del puerto, el adaptador que ejecuta el caso de uso y, por último, la conexión en `Source/Program.cs`.
 
 ## Configuración y textos
 
