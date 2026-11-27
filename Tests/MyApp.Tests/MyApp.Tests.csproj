@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!-- The settings shared with the code, such as the analyzers, are in Directory.Build.props -->
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <IsPackable>false</IsPackable>
+    </PropertyGroup>
+    <ItemGroup>
+        <!-- Runs with Microsoft.Testing.Platform, which global.json selects for dotnet test -->
+        <PackageReference Include="xunit.v3" Version="4.0.3" />
+    </ItemGroup>
+    <ItemGroup>
+        <Using Include="Xunit" />
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\..\Source\MyApp.csproj" />
+    </ItemGroup>
+</Project>

@@ -1,6 +1,11 @@
 {
+  "test": {
+    "runner": "Microsoft.Testing.Platform"
+  },
   "scripts": {
     "lint": "dotnet format style --verify-no-changes && dotnet format analyzers --verify-no-changes && dotnet build --no-incremental -warnaserror",
-    "format": "dotnet csharpier format ."
+    "format": "dotnet csharpier format .",
+    "test": "dotnet test",
+    "start": "dotnet run --project Source"
   }
 }

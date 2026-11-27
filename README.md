@@ -10,18 +10,21 @@ Plantilla de `dotnet new` para empezar los programas .NET de Láser Molina con l
 
 | Archivo o carpeta | Para qué sirve |
 | --- | --- |
-| `MyApp.csproj` | Proyecto de consola en .NET 10 con todos los analizadores activados (`latest-all`, Meziantou, Roslynator), el estilo de código comprobado al compilar y cada advertencia tratada como error. |
-| `Program.cs` | Raíz de composición: carga la configuración y es el único sitio que crea los adaptadores y los casos de uso. |
-| `AppSettings.cs` | Lee `appsettings.json` de la carpeta del programa. |
-| `appsettings.example.json` | Ejemplo del archivo de configuración, solo con valores de muestra. El `appsettings.json` real lo ignora git. |
-| `resources/Strings.resx`, `resources/Strings.en.resx` | Textos visibles para el usuario: español (idioma por defecto) e inglés. Al compilar se genera la clase `Strings`. |
-| `src/domain`, `src/application`, `src/adapters` | Carpetas de las capas de la arquitectura hexagonal, vacías. |
-| `dotnet-tools.json`, `global.json` | Herramientas locales (CSharpier y run-script) y los comandos `format` y `lint`. |
+| `MyApp.slnx` | Solución con el proyecto del programa y el de pruebas. |
+| `Directory.Build.props` | Configuración común a los dos proyectos: .NET 10, todos los analizadores activados (`latest-all`, Meziantou, Roslynator), el estilo de código comprobado al compilar y cada advertencia tratada como error. |
+| `Source/MyApp.csproj` | Proyecto de consola del programa. |
+| `Source/Program.cs` | Raíz de composición: carga la configuración y es el único sitio que crea los adaptadores y los casos de uso. |
+| `Source/AppSettings.cs` | Lee `appsettings.json` de la carpeta del programa. |
+| `Source/Resources/Strings.resx`, `Source/Resources/Strings.en.resx` | Textos visibles para el usuario: español (idioma por defecto) e inglés. Al compilar se genera la clase `Strings`. |
+| `Source/Domain`, `Source/Application`, `Source/Adapters` | Carpetas de las capas de la arquitectura hexagonal, vacías. Dentro se organizan por categorías y casos de uso, como explica `AGENTS.md`. |
+| `Tests/MyApp.Tests` | Proyecto de pruebas con xUnit v3. Incluye las pruebas de arquitectura que comprueban la estructura de carpetas de `Source`. |
+| `appsettings.example.json` | Ejemplo del archivo de configuración, solo con valores de muestra. El `appsettings.json` real va junto a él, en la raíz, y lo ignora git. |
+| `dotnet-tools.json`, `global.json` | Herramientas locales (CSharpier y run-script), los comandos `format`, `lint`, `test` y `start`, y el ejecutor de pruebas (Microsoft.Testing.Platform). |
 | `.editorconfig`, `.gitattributes` | Estilo de código, reglas de los analizadores y finales de línea LF. |
 | `AGENTS.md` | Pautas para los agentes de IA: arquitectura, idioma, pruebas, configuración y secretos, base de datos y compilación. |
 | `.serena/`, `.vscode/` | Configuración de Serena y de VS Code. |
 
-Al crear un proyecto, `MyApp` se sustituye por su nombre en el archivo de proyecto, en el espacio de nombres y en la configuración de Serena.
+Al crear un proyecto, `MyApp` se sustituye por su nombre en la solución, en los archivos de proyecto, en los espacios de nombres y en la configuración de Serena.
 
 ## Instalar la plantilla
 
@@ -54,15 +57,16 @@ git init
 dotnet tool restore
 ```
 
-Esto crea la carpeta `Ventas` con `Ventas.csproj` y el espacio de nombres `Ventas`.
+Esto crea la carpeta `Ventas` con la solución `Ventas.slnx`, los proyectos `Source/Ventas.csproj` y `Tests/Ventas.Tests/Ventas.Tests.csproj`, y el espacio de nombres `Ventas`.
 
-Después, crea tu archivo de configuración a partir del ejemplo y comprueba que todo compila y arranca:
+Después, crea tu archivo de configuración a partir del ejemplo y comprueba que todo compila, pasa las pruebas y arranca:
 
 ```shell
 cp appsettings.example.json appsettings.json
 dotnet r format
 dotnet r lint
-dotnet run
+dotnet r test
+dotnet r start
 ```
 
 ## Comandos
@@ -71,21 +75,22 @@ dotnet run
 | --- | --- |
 | `dotnet r format` | Da formato al código con CSharpier. |
 | `dotnet r lint` | Comprueba el estilo y los analizadores, y compila con las advertencias como errores. |
-| `dotnet run` | Compila y ejecuta el programa. |
+| `dotnet r test` | Ejecuta las pruebas. |
+| `dotnet r start` | Compila y ejecuta el programa. |
 
 ## Primeros pasos en el proyecto nuevo
 
 1. Escribe `specs.md` en la raíz. `AGENTS.md` da pautas generales, sin nombrar tecnologías; `specs.md` dice cómo se aplican en ese proyecto: las tecnologías que usa, la carpeta de cada capa, las herramientas de pruebas y los comandos que hay que ejecutar antes de terminar una tarea.
-2. Añade el proyecto de pruebas: pruebas unitarias del dominio y de los casos de uso con puertos falsos escritos a mano, pruebas de arquitectura que comprueben las dependencias entre capas y pruebas de los adaptadores que ejecutan los casos de uso.
-3. Desarrolla cada funcionalidad de dentro hacia fuera, como explica `AGENTS.md`: el tipo del dominio, el puerto y el caso de uso, la implementación del puerto, el adaptador que ejecuta el caso de uso y, por último, la conexión en `Program.cs`.
+2. Completa las pruebas en `Tests/`: pruebas unitarias del dominio y de los casos de uso con puertos falsos escritos a mano, pruebas de arquitectura que comprueben las dependencias entre capas y pruebas de los adaptadores que ejecutan los casos de uso. Las pruebas de la estructura de carpetas ya están incluidas.
+3. Desarrolla cada funcionalidad de dentro hacia fuera, como explica `AGENTS.md`: el tipo del dominio, el puerto y el caso de uso, la implementación del puerto, el adaptador que ejecuta el caso de uso y, por último, la conexión en `Source/Program.cs`.
 
 ## Configuración y textos
 
-- **Configuración.** Cada instalación tiene su propio `appsettings.json`, que no está en el repositorio porque puede contener contraseñas. Al añadir un ajuste, ponlo en el tipo de configuración de su adaptador, con un valor de muestra en `appsettings.example.json` y en tu `appsettings.json` local.
-- **Textos.** Todo texto que vea el usuario va en `resources/Strings.resx` y en la traducción de cada idioma, como `resources/Strings.en.resx`, y se usa desde el código con la clase `Strings`, como `Strings.SettingsErrorMessage`. El código, los comentarios y los mensajes solo para desarrolladores van en inglés.
+- **Configuración.** Cada instalación tiene su propio `appsettings.json`, que no está en el repositorio porque puede contener contraseñas. Va en la raíz del repositorio y, al compilar, se copia a la carpeta del programa. Al publicar solo se incluye `appsettings.example.json`, así que una actualización nunca sobrescribe la configuración de una instalación: en cada instalación nueva, copia el ejemplo a `appsettings.json` y rellénalo. Al añadir un ajuste, ponlo en el tipo de configuración de su adaptador, con un valor de muestra en `appsettings.example.json` y en tu `appsettings.json` local.
+- **Textos.** Todo texto que vea el usuario va en `Source/Resources/Strings.resx` y en la traducción de cada idioma, como `Source/Resources/Strings.en.resx`, y se usa desde el código con la clase `Strings`, como `Strings.SettingsErrorMessage`. El código, los comentarios y los mensajes solo para desarrolladores van en inglés.
 
 ## Mantener la plantilla
 
-Este repositorio es a la vez la plantilla y un proyecto que compila, así que los cambios se pueden probar con `dotnet r lint` y `dotnet run` antes de subirlos.
+Este repositorio es a la vez la plantilla y un proyecto que compila, así que los cambios se pueden probar con `dotnet r lint`, `dotnet r test` y `dotnet r start` antes de subirlos.
 
 `.template.config/template.json` define la plantilla y los archivos que no se copian a los proyectos nuevos, entre ellos este `README.md`, que describe la plantilla y no el proyecto creado con ella.

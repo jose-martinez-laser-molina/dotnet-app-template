@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <!-- The settings shared with the tests, such as the analyzers, are in Directory.Build.props -->
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <!-- Strings.resx holds the Spanish texts; other languages go in Strings.<culture>.resx -->
+        <NeutralLanguage>es</NeutralLanguage>
+        <SatelliteResourceLanguages>es;en</SatelliteResourceLanguages>
+    </PropertyGroup>
+    <ItemGroup>
+        <!-- Generates the Strings class in obj/ on build, so no Strings.Designer.cs is kept in the repository -->
+        <EmbeddedResource Update="Resources\Strings.resx">
+            <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+            <StronglyTypedNamespace>$(RootNamespace)</StronglyTypedNamespace>
+            <StronglyTypedClassName>Strings</StronglyTypedClassName>
+            <!-- The Resources/ folder is part of the embedded resource name -->
+            <StronglyTypedManifestPrefix>$(RootNamespace).Resources</StronglyTypedManifestPrefix>
+            <StronglyTypedFileName>$(IntermediateOutputPath)Strings.g.cs</StronglyTypedFileName>
+        </EmbeddedResource>
+    </ItemGroup>
+    <!-- The editor's design-time build runs Compile without PrepareResources, so Strings would be missing in the editor -->
+    <Target
+        Name="GenerateResourcesForDesignTimeBuild"
+        BeforeTargets="BeforeCompile"
+        DependsOnTargets="PrepareResources"
+        Condition="'$(DesignTimeBuild)' == 'true'"
+    />
+    <ItemGroup>
+        <!--
+            The settings files live at the root of the repository and go to the root of the program folder.
+            appsettings.json holds secrets and is never published, so an update never overwrites the settings
+            of an installation; publishing includes only appsettings.example.json.
+        -->
+        <None
+            Include="..\appsettings.json"
+            Link="appsettings.json"
+            CopyToOutputDirectory="PreserveNewest"
+            CopyToPublishDirectory="Never"
+            Condition="Exists('..\appsettings.json')"
+        />
+        <None
+            Include="..\appsettings.example.json"
+            Link="appsettings.example.json"
+            CopyToPublishDirectory="PreserveNewest"
+        />
+    </ItemGroup>
+</Project>

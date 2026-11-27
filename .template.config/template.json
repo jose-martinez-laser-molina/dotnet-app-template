@@ -17,6 +17,8 @@
         "**/[Bb]in/**",
         "**/[Oo]bj/**",
         ".template.config/**/*",
+        ".atl/**",
+        "odd/**",
         "**/*.filelist",
         "appsettings.json",
         "README.md",

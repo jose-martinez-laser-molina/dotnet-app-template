@@ -10,12 +10,12 @@ These guidelines are general: they apply to any project and name no technology. 
 
 ## Architecture: hexagonal (ports and adapters)
 
-The code is split into layers, one folder per layer:
+The code is split into layers, one folder per layer. Settings and the composition root are the exception: while each one fits in a single file, it stays at the root of the program's project, and it gets its own folder only when it needs several files.
 
 | Layer | Contains | May use |
 | --- | --- | --- |
 | Domain | Entities, value objects and business rules, such as `Customer`. | Nothing else in the project. |
-| Application | Use cases, such as `CustomerService`, and the ports they need: interfaces for what the application gets from the outside, such as `CustomerRepository`. | The domain. |
+| Application | Use cases, one class per use case, such as `CreateCustomerUseCase`, and the ports they need: interfaces for what the application gets from the outside, such as `CustomerRepository`. | The domain. |
 | Adapters | Implementations of the ports, one folder per technology, such as the one that reads and writes the database, and the adapters that let the user or another system run the use cases. | The application and the domain. |
 | Settings | Reads the settings file, which holds the settings of every adapter. | Everything. |
 | Composition root | Loads the settings, creates the adapters and the use cases and connects them. | Everything. |
@@ -52,6 +52,25 @@ Warehouse/
 - `Core` never uses an application, and an application never uses another one. When two applications need the same code, move it to `Core`.
 - Put code in `Core` only when more than one application uses it.
 
+### Folders inside the layers: screaming architecture
+
+The folders say what the system does, not what kind of code they hold. These rules apply inside each application and inside `Core`:
+
+| Folder | Split into | When |
+| --- | --- | --- |
+| `Domain/` | Categories, such as `Offers` or `Customers` | Always |
+| `Application/` | Categories | Always |
+| `Application/<Category>/` | Use cases, such as `CreateOffer/` | When it has more than 15 files |
+| `Adapters/` | Adapters, one per technology | Always |
+| `Adapters/<Adapter>/` | Categories | When it has more than 15 files |
+| `Adapters/<Adapter>/<Category>/` | Use cases | When it has more than 15 files |
+
+- A use case is one class named after what it does, with the `UseCase` suffix, such as `CreateOfferUseCase`. Its folder has the same name without the suffix: `CreateOffer/`.
+- Count only the files directly in the folder, not those in its subfolders. Files that share the name before the first dot, such as `OfferList.razor` and `OfferList.razor.cs`, count as one file, and hidden files such as `.gitkeep` do not count.
+- The categories of `Domain` and the use case folders have no limit.
+- A folder may be split before it reaches the limit. A split folder keeps at its root the files that its subfolders share, such as a port that several use cases use. The root of an adapter keeps the files that belong to no category, such as its settings type.
+- `Domain/`, `Application/` and `Adapters/` hold only folders, never files. Code that more than one category uses goes in the `Shared` category. `Shared` holds what the categories of one application share; `Core` holds what several applications share.
+
 To add a feature, work from the inside out: the domain type, the port and the use case, the implementation of the port, the adapter that runs the use case, and finally the wiring in the composition root.
 
 ## Language: English code, localized texts
@@ -87,7 +106,7 @@ wait(randomBetween(1000, 3000))
 - Name each test `Member_Scenario_ExpectedResult`, such as `AmountPercentage_TotalIsZero_ReturnsNull`.
 - Test at each level that applies:
   - Unit tests of the domain and the use cases. The use cases get fake implementations of their ports, written by hand. Add a fake when you add a port.
-  - Architecture tests that check the rules of the hexagonal architecture above, so a broken dependency fails the tests.
+  - Architecture tests that check the rules of the hexagonal architecture and of the folders above, so a broken dependency or a folder with too many files fails the tests.
   - Tests of the adapters that run the use cases, such as the pages, with the fake ports, through their real interface and without external systems.
 - The tests never depend on external systems such as a database or a network service.
 - When you add a feature, add its tests. When you fix a bug, add the test that would have caught it.

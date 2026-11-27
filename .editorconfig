@@ -9,12 +9,12 @@ indent_style = space
 indent_size = 4
 
 [*.cs]
-#### Severidad general: todo lo que reporten los analizadores es un aviso (y con TreatWarningsAsErrors, un error)
+#### General severity: everything the analyzers report is a warning (and, with TreatWarningsAsErrors, an error)
 dotnet_analyzer_diagnostic.severity = warning
 dotnet_analyzer_diagnostic.category-roslynator.severity = warning
 roslynator_analyzers.enabled_by_default = true
 
-#### Estilo del lenguaje
+#### Language style
 csharp_style_namespace_declarations = file_scoped:warning
 csharp_style_var_for_built_in_types = false:warning
 csharp_style_var_when_type_is_apparent = true:warning
@@ -29,7 +29,7 @@ csharp_using_directive_placement = outside_namespace:warning
 dotnet_style_prefer_conditional_expression_over_assignment = true:warning
 dotnet_style_prefer_conditional_expression_over_return = true:warning
 
-#### Nombres
+#### Naming
 dotnet_naming_rule.private_fields_underscore.symbols = private_fields
 dotnet_naming_rule.private_fields_underscore.style = underscore_camel_case
 dotnet_naming_rule.private_fields_underscore.severity = warning
@@ -38,10 +38,14 @@ dotnet_naming_symbols.private_fields.applicable_accessibilities = private
 dotnet_naming_style.underscore_camel_case.required_prefix = _
 dotnet_naming_style.underscore_camel_case.capitalization = camel_case
 
-#### Reglas desactivadas
+#### Disabled rules
 
-# El formato lo gestiona CSharpier
+# CSharpier handles the formatting
 dotnet_diagnostic.IDE0055.severity = none
 
-# No exigir documentación XML en todos los miembros públicos
+# Do not require XML documentation on every public member
 dotnet_diagnostic.CS1591.severity = none
+
+[Tests/**.cs]
+# Test names follow Member_Scenario_ExpectedResult, as AGENTS.md requires
+dotnet_diagnostic.CA1707.severity = none
