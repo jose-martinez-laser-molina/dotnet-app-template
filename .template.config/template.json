@@ -13,6 +13,9 @@
   "preferNameDirectory": true,
   "sources": [
     {
+      "rename": {
+        "README.template.md": "README.md"
+      },
       "exclude": [
         "**/[Bb]in/**",
         "**/[Oo]bj/**",

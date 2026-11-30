@@ -21,11 +21,13 @@ Plantilla de `dotnet new` para empezar los programas .NET de Láser Molina con l
 | `appsettings.example.json` | Ejemplo del archivo de configuración, solo con valores de muestra. El `appsettings.json` real va junto a él, en la raíz, y lo ignora git. |
 | `dotnet-tools.json`, `global.json` | Herramientas locales (CSharpier y run-script), los comandos `format`, `lint`, `test` y `start`, y el ejecutor de pruebas (Microsoft.Testing.Platform). |
 | `.editorconfig`, `.gitattributes` | Estilo de código, reglas de los analizadores y finales de línea LF. |
+| `README.template.md` | README de ejemplo del proyecto creado. Al crear el proyecto se renombra a `README.md`, en lugar de este archivo, que describe la plantilla. |
 | `AGENTS.md` | Pautas para los agentes de IA que se aplican en toda tarea (código, compilación, comandos finales) y el índice de skills. |
-| `.agents/skills/` | Skills de los agentes, que se cargan solo cuando la tarea las necesita: arquitectura hexagonal, textos localizados, pruebas, configuración y secretos, base de datos preexistente, mensajes de commit y compactación de commits. |
-| `.serena/`, `.vscode/` | Configuración de Serena y de VS Code. |
+| `.agents/skills/` | Skills de los agentes, que se cargan solo cuando la tarea las necesita: arquitectura hexagonal, textos localizados, pruebas, configuración y secretos, registro de decisiones, mensajes de commit y compactación de commits. |
+| `docs/decisions/` | Decisiones sobre tecnologías, comportamiento y presentación tomadas durante el desarrollo, un archivo por decisión, con su índice en `README.md`. Empieza vacía; la skill `decisions` explica cómo consultarlas y registrarlas. |
+| `.vscode/` | Configuración de VS Code. |
 
-Al crear un proyecto, `MyApp` se sustituye por su nombre en la solución, en los archivos de proyecto, en los espacios de nombres y en la configuración de Serena.
+Al crear un proyecto, `MyApp` se sustituye por su nombre en la solución, en los archivos de proyecto, en los espacios de nombres y en el `README.md` del proyecto.
 
 ## Instalar la plantilla
 
@@ -69,26 +71,6 @@ dotnet r lint
 dotnet r test
 dotnet r start
 ```
-
-## Comandos
-
-| Comando | Qué hace |
-| --- | --- |
-| `dotnet r format` | Da formato al código con CSharpier. |
-| `dotnet r lint` | Comprueba el estilo y los analizadores, y compila con las advertencias como errores. |
-| `dotnet r test` | Ejecuta las pruebas. |
-| `dotnet r start` | Compila y ejecuta el programa. |
-
-## Primeros pasos en el proyecto nuevo
-
-1. Cuando el proyecto incorpore una tecnología, una librería o un comando, actualiza la skill que lo cubre en `.agents/skills/` o crea una nueva y añádela al índice de `AGENTS.md`.
-2. Completa las pruebas en `Tests/`: pruebas unitarias del dominio y de los casos de uso con puertos falsos escritos a mano, pruebas de arquitectura que comprueben las dependencias entre capas y pruebas de los adaptadores que ejecutan los casos de uso. Las pruebas de la estructura de carpetas ya están incluidas.
-3. Desarrolla cada funcionalidad de dentro hacia fuera, como explica la skill `hexagonal-architecture`: el tipo del dominio, el puerto y el caso de uso, la implementación del puerto, el adaptador que ejecuta el caso de uso y, por último, la conexión en `Source/Program.cs`.
-
-## Configuración y textos
-
-- **Configuración.** Cada instalación tiene su propio `appsettings.json`, que no está en el repositorio porque puede contener contraseñas. Va en la raíz del repositorio y, al compilar, se copia a la carpeta del programa. Al publicar solo se incluye `appsettings.example.json`, así que una actualización nunca sobrescribe la configuración de una instalación: en cada instalación nueva, copia el ejemplo a `appsettings.json` y rellénalo. Al añadir un ajuste, ponlo en el tipo de configuración de su adaptador, con un valor de muestra en `appsettings.example.json` y en tu `appsettings.json` local.
-- **Textos.** Todo texto que vea el usuario va en `Source/Resources/Strings.resx` y en la traducción de cada idioma, como `Source/Resources/Strings.en.resx`, y se usa desde el código con la clase `Strings`, como `Strings.SettingsErrorMessage`. El código, los comentarios y los mensajes solo para desarrolladores van en inglés.
 
 ## Mantener la plantilla
 
