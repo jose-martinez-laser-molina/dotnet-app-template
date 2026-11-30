@@ -12,7 +12,7 @@ Before a task that touches an area below, read its `SKILL.md`.
 | [localized-texts](.agents/skills/localized-texts/SKILL.md) | Writing any text the user can see |
 | [testing](.agents/skills/testing/SKILL.md) | Adding a feature, fixing a bug, adding a port or writing tests |
 | [settings-and-secrets](.agents/skills/settings-and-secrets/SKILL.md) | Adding a setting or touching `appsettings*.json`, company files or publishing |
-| [existing-database](.agents/skills/existing-database/SKILL.md) | Reading or changing the structure of a preexisting database |
+| [decisions](.agents/skills/decisions/SKILL.md) | Starting any task, or when the user states a decision about technologies, presentation or behavior |
 | [git-commit](.agents/skills/git-commit/SKILL.md) | Creating a commit or writing a commit message |
 | [git-compact](.agents/skills/git-compact/SKILL.md) | Compacting, squashing or joining local commits |
 
@@ -21,6 +21,7 @@ When a task adds or changes a technology, library, tool, setting or command, upd
 ## Before implementing a task
 
 - When the user asks for a new feature unrelated to the uncommitted changes in the worktree, first ask whether to commit those changes.
+- Read the decisions index in `docs/decisions/README.md` and apply the decisions of the areas the task touches.
 - Ask the user every question you have about the task before implementing it.
 - Then present what you understood and what you assumed, and wait for the user to confirm before writing code.
 
