@@ -24,7 +24,7 @@ Plantilla de `dotnet new` para empezar los programas .NET de Láser Molina con l
 | `README.template.md` | README de ejemplo del proyecto creado. Al crear el proyecto se renombra a `README.md`, en lugar de este archivo, que describe la plantilla. |
 | `AGENTS.md` | Pautas para los agentes de IA que se aplican en toda tarea (código, compilación, comandos finales) y el índice de skills. |
 | `.agents/skills/` | Skills de los agentes, que se cargan solo cuando la tarea las necesita: arquitectura hexagonal, textos localizados, pruebas, configuración y secretos, registro de decisiones, mensajes de commit y compactación de commits. |
-| `docs/decisions/` | Decisiones sobre tecnologías, comportamiento y presentación tomadas durante el desarrollo, un archivo por decisión, con su índice en `README.md`. Empieza vacía; la skill `decisions` explica cómo consultarlas y registrarlas. |
+| `docs/decisions/` | Decisiones sobre tecnologías, comportamiento y presentación tomadas durante el desarrollo, un archivo por decisión en `data/`, con un índice en `README.md` que solo lista las vigentes. Empieza vacía; la skill `decisions` explica cómo consultarlas y registrarlas. |
 | `.vscode/` | Configuración de VS Code. |
 
 Al crear un proyecto, `MyApp` se sustituye por su nombre en la solución, en los archivos de proyecto, en los espacios de nombres y en el `README.md` del proyecto.
