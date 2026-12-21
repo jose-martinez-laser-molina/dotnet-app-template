@@ -38,6 +38,14 @@ When a task adds or changes a technology, library, tool, setting or command, upd
 - Every warning is an error, and the build enforces the analyzers and the code style (`Directory.Build.props`, `.editorconfig`). Fix the cause of a warning; ask before silencing one or adding an exception to the rules.
 - Ask before adding a dependency, such as a NuGet package or a tool, and before changing the build settings.
 
+## Tools of the agent
+
+- To change files, use the file editing and writing tools, never terminal commands such as stream editors, redirections or inline scripts. They keep the encoding, the accents and the line endings, and they fail instead of changing the wrong text.
+- When the task is about the code, such as how something works or what a change affects, use the code index when there is one. Do not use it for questions that are not about the code.
+- Before using a library, framework or tool in a way the project does not already use it, look up its current documentation with the documentation tool when there is one.
+- Run independent steps at the same time, such as several searches or reads.
+- Delegate to another agent only work that is large and independent, such as a search across many folders. Do not delegate what a few tool calls solve.
+
 ## Checks after a task
 
 Choose the size, then run its checks. Every command run must succeed.
